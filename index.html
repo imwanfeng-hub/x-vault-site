@@ -80,24 +80,31 @@
         display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
         font-size: 13px; color: var(--muted);
       }
+      .lang-btn {
+        cursor: pointer; background: var(--card); border: 1px solid var(--border);
+        color: #c7d2fe; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+        transition: border-color 120ms ease, background 120ms ease;
+      }
+      .lang-btn:hover { border-color: rgba(99,102,241,0.55); background: rgba(99,102,241,0.14); }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
         <div class="brand">X-Vault</div>
-        <nav style="display:flex; gap:18px; font-size:13px; color:var(--muted);">
-          <a href="#features">Features</a>
-          <a href="#pricing">Pricing</a>
-          <a href="./terms.html">Terms &amp; Refunds</a>
-          <a href="./privacy.html">Privacy Policy</a>
+        <nav style="display:flex; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--muted);">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+          <a href="./terms.html" data-i18n="nav_terms">Terms &amp; Refunds</a>
+          <a href="./privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+          <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">中文</button>
         </nav>
       </header>
 
       <section class="hero">
-        <span class="badge">100% Local-First · Zero Cloud Tracking · Chrome & Edge</span>
-        <h1>Stop letting your X bookmarks die in a graveyard.</h1>
-        <p class="sub">
+        <span class="badge" data-i18n="hero_badge">100% Local-First · Zero Cloud Tracking · Chrome &amp; Edge</span>
+        <h1 data-i18n="hero_title">Stop letting your X bookmarks die in a graveyard.</h1>
+        <p class="sub" data-i18n="hero_sub">
           Auto-scroll sync your X (Twitter) bookmarks locally, search every tweet and note in milliseconds,
           and export clean Markdown, Obsidian Vault Packs, Notion CSV, or JSON in one click.
         </p>
@@ -107,63 +114,183 @@
             href="https://chromewebstore.google.com/detail/x-vault-%E2%80%94-local-x-bookmar/cjmdbenlpggkgffekfnjgpgigbckhohm"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="cta_chrome"
           >Add to Chrome (Free)</a>
           <a
             class="btn btn-ghost"
             href="https://microsoftedge.microsoft.com/addons/detail/xvault-%E2%80%94-local-x-bookmar/mejjghpjpihianiaiinipihbikafgkgh"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="cta_edge"
           >Add to Microsoft Edge</a>
         </div>
       </section>
 
       <section id="features" class="grid">
         <div class="card">
-          <h3>Auto-Scroll Full Collector</h3>
-          <p>Smoothly scrolls X's virtualized bookmarks timeline, expands "Show more" long tweets, captures quoted tweets & images, and saves incrementally with zero duplicates.</p>
+          <h3 data-i18n="f1_title">Auto-Scroll Full Collector</h3>
+          <p data-i18n="f1_desc">Smoothly scrolls X's virtualized bookmarks timeline, expands "Show more" long tweets, captures quoted tweets &amp; images, and saves incrementally with zero duplicates.</p>
         </div>
         <div class="card">
-          <h3>Instant Local Knowledge Base</h3>
-          <p>Search across tweet content, @handles, custom tags, and personal notes instantly. Everything stays inside your browser's local storage.</p>
+          <h3 data-i18n="f2_title">Instant Local Knowledge Base</h3>
+          <p data-i18n="f2_desc">Search across tweet content, @handles, custom tags, and personal notes instantly. Everything stays inside your browser's local storage.</p>
         </div>
         <div class="card">
-          <h3>Obsidian, Notion & Markdown Export</h3>
-          <p>Export YAML-frontmatter Obsidian packs, UTF-8 Notion-ready CSV tables, clean Markdown digests, or full JSON backups you can restore anytime.</p>
+          <h3 data-i18n="f3_title">Obsidian, Notion &amp; Markdown Export</h3>
+          <p data-i18n="f3_desc">Export YAML-frontmatter Obsidian packs, UTF-8 Notion-ready CSV tables, clean Markdown digests, or full JSON backups you can restore anytime.</p>
         </div>
         <div class="card">
-          <h3>BYOK AI Weekly Digest</h3>
-          <p>Bring your own OpenAI, DeepSeek, or OpenRouter API key to auto-tag bookmarks and generate weekly digests — zero recurring AI subscription markups.</p>
+          <h3 data-i18n="f4_title">BYOK AI Weekly Digest</h3>
+          <p data-i18n="f4_desc">Bring your own OpenAI, DeepSeek, or OpenRouter API key to auto-tag bookmarks and generate weekly digests — zero recurring AI subscription markups.</p>
         </div>
       </section>
 
       <section id="pricing" class="pricing">
         <div>
-          <span class="badge">No Subscription Fatigue</span>
-          <h2 style="margin: 12px 0 6px; font-size: 26px;">Pay once. Own your bookmarks forever.</h2>
+          <span class="badge" data-i18n="price_badge">No Subscription Fatigue</span>
+          <h2 style="margin: 12px 0 6px; font-size: 26px;" data-i18n="price_title">Pay once. Own your bookmarks forever.</h2>
           <p class="price-note" style="margin:0;">
-            Free tier includes local search, auto-sync &amp; starter exports (up to 25 items). Upgrade once for unlimited Obsidian/Notion exports, 2,000+ auto-scroll batching &amp; BYOK AI Digest — backed by a <a href="./terms.html" style="color:#c7d2fe; text-decoration:underline;">14-day refund policy</a>.
+            <span data-i18n="price_desc">Free tier includes local search, auto-sync &amp; starter exports (up to 25 items). Upgrade once for unlimited Obsidian/Notion exports, 2,000+ auto-scroll batching &amp; BYOK AI Digest — backed by a</span>
+            <a href="./terms.html" style="color:#c7d2fe; text-decoration:underline;" data-i18n="price_refund">14-day refund policy</a><span data-i18n="price_period">.</span>
           </p>
         </div>
         <div style="text-align:right;">
-          <div class="price-num">$13 <span style="font-size:15px; font-weight:500; color:var(--muted);">one-time</span></div>
+          <div class="price-num">$13 <span style="font-size:15px; font-weight:500; color:var(--muted);" data-i18n="price_unit">one-time</span></div>
           <a
             class="btn btn-primary"
             style="margin-top:10px;"
             href="https://www.creem.io/product/prod_3PmrAWe6T4lPdYlK8Zj6PY"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="price_cta"
           >Get Pro License</a>
         </div>
       </section>
 
       <footer>
-        <div>© 2026 X-Vault (imwanfeng.com). Independent browser extension; not affiliated with X Corp.</div>
-        <div style="display:flex; gap:16px;">
-          <a href="./terms.html">Terms &amp; Refunds</a>
-          <a href="./privacy.html">Privacy Policy</a>
-          <a href="mailto:imwanfeng@gmail.com">Contact Support (imwanfeng@gmail.com)</a>
+        <div data-i18n="footer_copy">© 2026 X-Vault (imwanfeng.com). Independent browser extension; not affiliated with X Corp.</div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <a href="./terms.html" data-i18n="nav_terms">Terms &amp; Refunds</a>
+          <a href="./privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+          <a href="mailto:imwanfeng@gmail.com" data-i18n="footer_contact">Contact Support (imwanfeng@gmail.com)</a>
         </div>
       </footer>
     </div>
+
+    <script>
+      (function () {
+        var dict = {
+          en: {
+            title: 'X-Vault — Local-First X/Twitter Bookmarks Exporter & Knowledge Base',
+            toggle: '中文',
+            nav_features: 'Features',
+            nav_pricing: 'Pricing',
+            nav_terms: 'Terms & Refunds',
+            nav_privacy: 'Privacy Policy',
+            hero_badge: '100% Local-First · Zero Cloud Tracking · Chrome & Edge',
+            hero_title: 'Stop letting your X bookmarks die in a graveyard.',
+            hero_sub:
+              'Auto-scroll sync your X (Twitter) bookmarks locally, search every tweet and note in milliseconds, and export clean Markdown, Obsidian Vault Packs, Notion CSV, or JSON in one click.',
+            cta_chrome: 'Add to Chrome (Free)',
+            cta_edge: 'Add to Microsoft Edge',
+            f1_title: 'Auto-Scroll Full Collector',
+            f1_desc:
+              'Smoothly scrolls X\'s virtualized bookmarks timeline, expands "Show more" long tweets, captures quoted tweets & images, and saves incrementally with zero duplicates.',
+            f2_title: 'Instant Local Knowledge Base',
+            f2_desc:
+              'Search across tweet content, @handles, custom tags, and personal notes instantly. Everything stays inside your browser\'s local storage.',
+            f3_title: 'Obsidian, Notion & Markdown Export',
+            f3_desc:
+              'Export YAML-frontmatter Obsidian packs, UTF-8 Notion-ready CSV tables, clean Markdown digests, or full JSON backups you can restore anytime.',
+            f4_title: 'BYOK AI Weekly Digest',
+            f4_desc:
+              'Bring your own OpenAI, DeepSeek, or OpenRouter API key to auto-tag bookmarks and generate weekly digests — zero recurring AI subscription markups.',
+            price_badge: 'No Subscription Fatigue',
+            price_title: 'Pay once. Own your bookmarks forever.',
+            price_desc:
+              'Free tier includes local search, auto-sync & starter exports (up to 25 items). Upgrade once for unlimited Obsidian/Notion exports, 2,000+ auto-scroll batching & BYOK AI Digest — backed by a ',
+            price_refund: '14-day refund policy',
+            price_period: '.',
+            price_unit: 'one-time',
+            price_cta: 'Get Pro License',
+            footer_copy:
+              '© 2026 X-Vault (imwanfeng.com). Independent browser extension; not affiliated with X Corp.',
+            footer_contact: 'Contact Support (imwanfeng@gmail.com)',
+          },
+          zh: {
+            title: 'X-Vault — 本地优先的 X (Twitter) 书签知识库与导出工具',
+            toggle: 'EN',
+            nav_features: '核心功能',
+            nav_pricing: '价格方案',
+            nav_terms: '服务条款与退款',
+            nav_privacy: '隐私政策',
+            hero_badge: '100% 本地隐私 · 零云端追踪 · 支持 Chrome 与 Edge',
+            hero_title: '别再让你收藏的 X 书签在收藏夹里积灰。',
+            hero_sub:
+              '一键自动滚动采集 X (Twitter) 书签至本地浏览器，毫秒级全文检索每一条推文与笔记，支持一键导出 Obsidian 知识包、Notion CSV、Markdown 与 JSON 备份。',
+            cta_chrome: '免费安装到 Chrome',
+            cta_edge: '安装到 Microsoft Edge',
+            f1_title: '自动滚动全量采集器',
+            f1_desc:
+              '平滑滚动 X 书签时间线，自动展开「显示更多」长文、完整保留引用推文与高清配图，增量去重保存到本地。',
+            f2_title: '毫秒级本地知识库',
+            f2_desc:
+              '按正文、@作者、自定义标签和个人笔记即时全文检索。所有数据 100% 留在你自己的浏览器本地存储中。',
+            f3_title: '导出 Obsidian、Notion 与 Markdown',
+            f3_desc:
+              '支持带 YAML 属性与双链的 Obsidian 知识库包、UTF-8 不乱码的 Notion CSV 表格、清爽 Markdown 以及可随时还原的 JSON 备份。',
+            f4_title: '自带密钥 (BYOK) AI 知识周报',
+            f4_desc:
+              '直接填入你自己的 OpenAI、DeepSeek 或 OpenRouter API Key，自动分类打标签并生成每周知识摘要，零平台订阅加价。',
+            price_badge: '拒绝按月订阅焦虑',
+            price_title: '一次买断，永久掌控你的 X 书签。',
+            price_desc:
+              '免费版支持不限量本地搜索、同步与单次 25 条导出。一次升级终身版即可解锁不限量 Obsidian / Notion 导出、2,000+ 自动滚动采集与 BYOK AI 周报，支持 ',
+            price_refund: '14 天无忧退款政策',
+            price_period: '。',
+            price_unit: '一次买断',
+            price_cta: '购买 Pro 终身版',
+            footer_copy:
+              '© 2026 X-Vault (imwanfeng.com)。独立浏览器扩展产品，与 X Corp. 无隶属关系。',
+            footer_contact: '联系客服支持 (imwanfeng@gmail.com)',
+          },
+        };
+
+        var KEY = 'x_vault_site_locale';
+        function getInitialLang() {
+          try {
+            var saved = localStorage.getItem(KEY);
+            if (saved === 'zh' || saved === 'en') return saved;
+          } catch (e) {}
+          return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        }
+
+        var current = getInitialLang();
+        var btn = document.getElementById('lang-toggle');
+
+        function applyLang(lang) {
+          current = lang === 'zh' ? 'zh' : 'en';
+          var pack = dict[current];
+          document.documentElement.lang = current === 'zh' ? 'zh-CN' : 'en';
+          document.title = pack.title;
+          if (btn) btn.textContent = pack.toggle;
+          var nodes = document.querySelectorAll('[data-i18n]');
+          for (var i = 0; i < nodes.length; i++) {
+            var k = nodes[i].getAttribute('data-i18n');
+            if (k && pack[k] !== undefined) {
+              nodes[i].textContent = pack[k];
+            }
+          }
+          try { localStorage.setItem(KEY, current); } catch (e) {}
+        }
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(current === 'zh' ? 'en' : 'zh');
+          });
+        }
+        applyLang(current);
+      })();
+    </script>
   </body>
 </html>
